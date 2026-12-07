@@ -1,0 +1,235 @@
+:root {
+  --ink: #1c2418;
+  --cream: #f6f1e4;
+  --cream-2: #efe6d2;
+  --moss: #2f7a45;
+  --moss-2: #3f9a58;
+  --amber: #e0a045;
+  --rust: #a24b38;
+  --line: rgba(28, 36, 24, 0.14);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(80, 150, 80, 0.16), transparent 36%),
+    radial-gradient(circle at 88% 84%, rgba(180, 110, 50, 0.14), transparent 40%),
+    #101612;
+  color: var(--cream);
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+body {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#stage {
+  position: relative;
+  width: min(1180px, calc(100vw - 24px), calc((100vh - 24px) * 960 / 576));
+  aspect-ratio: 960 / 576;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(246, 241, 228, 0.14),
+    0 24px 70px rgba(0, 0, 0, 0.45);
+  background: #1d2a20;
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+  background: #1d2a20;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  pointer-events: none;
+}
+
+.overlay.dim {
+  background: rgba(8, 14, 10, 0.58);
+  pointer-events: auto;
+}
+
+.overlay.hidden { display: none; }
+[hidden] { display: none !important; }
+
+.card {
+  pointer-events: auto;
+  width: min(640px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  background: linear-gradient(180deg, var(--cream), var(--cream-2));
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 18px 20px 16px;
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.card.narrow { width: min(380px, 100%); text-align: center; }
+
+.eyebrow {
+  margin: 0 0 2px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--moss);
+  font-weight: 700;
+}
+
+h1, h2, h3 { font-family: Palatino, "Palatino Linotype", "Iowan Old Style", Georgia, serif; }
+
+h1 {
+  margin: 0;
+  font-size: 46px;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+h2 { margin: 0 0 6px; font-size: 32px; }
+
+.title-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.title-row svg { flex: 0 0 auto; }
+
+.lede {
+  margin: 10px 0 8px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.goal {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+.controls div { font-size: 13.5px; line-height: 1.35; }
+.controls b { font-weight: 700; }
+
+.note {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #3d4a38;
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.diff {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 13px;
+}
+.diff span { font-weight: 700; margin-right: 4px; }
+
+button {
+  font: inherit;
+  font-weight: 700;
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: var(--moss);
+  color: #f6f1e4;
+  cursor: pointer;
+}
+
+button:hover { background: var(--moss-2); }
+button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+button:disabled { background: #b7b1a4; color: #efece4; cursor: default; }
+
+button.ghost {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px rgba(28, 36, 24, 0.35);
+}
+
+button.ghost:hover { background: rgba(255, 255, 255, 0.45); }
+
+.fine {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: #5c6756;
+}
+
+.scrapline {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.tracks {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.track {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.track h3 { margin: 0 0 2px; font-size: 20px; }
+.track p { margin: 0 0 8px; font-size: 12.5px; line-height: 1.35; color: #3e4a38; }
+.track .stat { min-height: 2.6em; }
+
+.repair {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.repair h3 { margin: 0 0 4px; font-size: 20px; }
+.repair p { margin: 0 0 8px; font-size: 13px; line-height: 1.35; }
+
+.pips { display: flex; gap: 4px; margin-bottom: 8px; }
+.pips i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ddd4c4;
+  display: block;
+}
+.pips i.on { background: var(--amber); }
+
+#winStats { font-size: 14px; line-height: 1.45; }
+
+@media (max-height: 640px), (max-width: 720px) {
+  h1 { font-size: 36px; }
+  .controls { grid-template-columns: 1fr; }
+  .tracks { grid-template-columns: 1fr; }
+  .card { padding: 12px 14px; }
+}

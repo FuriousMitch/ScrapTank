@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScrapTank</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%232f7a45' width='32' height='32' rx='6'/%3E%3Crect x='4' y='13' width='18' height='10' rx='2' fill='%23d7e09a'/%3E%3Crect x='18' y='15' width='10' height='3' rx='1' fill='%233d4630'/%3E%3Ccircle cx='12' cy='17' r='3' fill='%23e0a045'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="c" width="960" height="576" aria-label="ScrapTank game"></canvas>
+
+    <div id="title" class="overlay">
+      <div class="card">
+        <div class="title-row">
+          <svg width="92" height="58" viewBox="0 0 92 58" aria-hidden="true">
+            <ellipse cx="46" cy="48" rx="28" ry="6" fill="rgba(0,0,0,0.18)"/>
+            <rect x="14" y="20" width="50" height="8" rx="3" fill="#2c3328"/>
+            <rect x="14" y="36" width="50" height="8" rx="3" fill="#2c3328"/>
+            <rect x="18" y="24" width="42" height="16" rx="4" fill="#c5d48a"/>
+            <rect x="34" y="24" width="8" height="16" fill="#e0a045"/>
+            <circle cx="40" cy="32" r="7" fill="#8ea24a"/>
+            <rect x="46" y="29" width="22" height="5" rx="2" fill="#3d4630"/>
+            <circle cx="34" cy="28" r="2.2" fill="#ef6b8a"/>
+            <circle cx="34" cy="28" r="1" fill="#ffe08a"/>
+          </svg>
+          <div>
+            <p class="eyebrow">A small valley, growing back</p>
+            <h1>ScrapTank</h1>
+          </div>
+        </div>
+        <p class="lede">The war rusted out years ago. Roads cracked, roofs fell in, and flowers moved into the wrecks. You drive a tank someone patched together from what was left.</p>
+        <p class="goal"><b>Your goal:</b> three regions. Quiet the Kiln in the valley, survive the drowned rail yard, then break the Steel Fortress and put the Furnace back to sleep.</p>
+        <div class="controls">
+          <div><b>Move</b> — W A S D, or the arrow keys</div>
+          <div><b>Aim</b> — point the mouse</div>
+          <div><b>Machine gun</b> — hold J or the left mouse button</div>
+          <div><b>Cannon</b> — hold K, Space, or the right mouse button</div>
+          <div><b>Garage</b> — E or Tab, spend scrap</div>
+          <div><b>Pause</b> — Esc</div>
+        </div>
+        <p class="note">The machine gun is best on foot soldiers. The cannon is best on trucks, turrets, and tanks. Ammo is unlimited. Scrap is on the ground and drops from wrecks you make. Spend it on upgrades, or on hull repairs in the garage. If your tank is destroyed, you restart that screen with a dented hull and keep your scrap and upgrades.</p>
+        <div class="diff" id="diff">
+          <span>Pace</span>
+          <button id="diff-normal" type="button">Normal</button>
+          <button id="diff-hard" type="button" class="ghost">Hard</button>
+        </div>
+        <div class="actions">
+          <button id="start" type="button">Start driving</button>
+          <button id="continue" type="button" class="ghost" hidden>Continue</button>
+        </div>
+        <p class="fine">A controller works too: left stick drives, right stick aims, right trigger fires the machine gun, the right bumper or A fires the cannon, Y opens the garage, Start pauses. Press M to turn the quiet music off.</p>
+      </div>
+    </div>
+
+    <div id="garage" class="overlay dim hidden">
+      <div class="card">
+        <h2>Garage</h2>
+        <p class="scrapline">Scrap on hand: <b id="scrapNum">0</b></p>
+        <div class="tracks">
+          <div class="track">
+            <h3>Mobility</h3>
+            <p>Quicker to get moving, and a higher top speed.</p>
+            <div class="pips" id="pips-mob"></div>
+            <p class="stat" id="stat-mob"></p>
+            <button type="button" id="buy-mob">Improve</button>
+          </div>
+          <div class="track">
+            <h3>Durability</h3>
+            <p>A thicker hull and armor that shrugs off hits.</p>
+            <div class="pips" id="pips-dur"></div>
+            <p class="stat" id="stat-dur"></p>
+            <button type="button" id="buy-dur">Improve</button>
+          </div>
+          <div class="track">
+            <h3>Weapons</h3>
+            <p>A harder cannon, a shorter reload, and a faster gun.</p>
+            <div class="pips" id="pips-gun"></div>
+            <p class="stat" id="stat-gun"></p>
+            <button type="button" id="buy-gun">Improve</button>
+          </div>
+        </div>
+        <div class="repair">
+          <h3>Repair</h3>
+          <p id="repairStat">Hull takes scrap to patch. It does not heal on its own.</p>
+          <div class="actions">
+            <button type="button" id="repair-chunk">Patch hull</button>
+            <button type="button" id="repair-full" class="ghost">Full repair</button>
+          </div>
+        </div>
+        <p class="fine">Keys 1, 2, and 3 buy a level. 4 patches the hull, 5 repairs it fully. E, Tab, or Esc closes the garage. Orange circles on the ground are incoming mortar shells. Drive out of them.</p>
+      </div>
+    </div>
+
+    <div id="pause" class="overlay dim hidden">
+      <div class="card narrow">
+        <h2>Paused</h2>
+        <p class="note">The valley will wait.</p>
+        <div class="actions" style="justify-content:center">
+          <button id="resume" type="button">Keep driving</button>
+          <button id="menu" type="button" class="ghost">Save and return to title</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="story" class="overlay dim hidden">
+      <div class="card">
+        <p class="eyebrow">Before the first road</p>
+        <h2>They are waking the old machines</h2>
+        <p class="lede">A scavenger faction is turning the war machines back on. Those machines ended the cities the first time. You are one tank, bolted together from scrap, going to put them back to sleep.</p>
+        <p class="goal">The Kiln is only the first fire. Past it, a drowned rail yard. Past that, the Steel Fortress, and the Furnace at the heart of the Rogue Foundry.</p>
+        <div class="actions">
+          <button id="storyGo" type="button">Roll out</button>
+          <button id="storySkip" type="button" class="ghost">Skip</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="levelcard" class="overlay dim hidden">
+      <div class="card narrow">
+        <p class="eyebrow" id="levelEyebrow">Level 2</p>
+        <h2 id="levelTitle">The next yard</h2>
+        <p class="lede" id="levelBlurb"></p>
+        <div class="actions" style="justify-content:center">
+          <button id="levelGo" type="button">Roll in</button>
+        </div>
+        <p class="fine">Your scrap, upgrades, and hull come with you.</p>
+      </div>
+    </div>
+
+    <div id="victory" class="overlay dim hidden">
+      <div class="card narrow">
+        <p class="eyebrow">The Rogue Foundry</p>
+        <h2>The Furnace goes cold</h2>
+        <p class="lede">The Furnace goes cold. The Rogue Foundry is quiet scrap now. Nature will do the rest.</p>
+        <p id="winStats"></p>
+        <div class="actions" style="justify-content:center">
+          <button id="keep" type="button">Keep driving</button>
+          <button id="again" type="button" class="ghost">Start a new run</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/audio.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
